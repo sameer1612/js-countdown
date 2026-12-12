@@ -7,6 +7,7 @@ import {
   format,
 } from "date-fns";
 import { Fraunces } from "next/font/google";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"] });
@@ -108,7 +109,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen flex flex-col items-center justify-center gap-14 px-5 py-16">
-      <div className="pink-gradient backdrop-blur-2xl">
+      <div>
         <h1 className="text-5xl p-6">
           J<span className="opacity-50">yoti</span>
           <br />S<span className="opacity-50">ameer</span>
@@ -120,7 +121,18 @@ export default function Home() {
           ready ? "opacity-100" : "opacity-0"
         }`}
       >
-        <p className="text-sm tracking-wide text-pink-400">Our little one is</p>
+        <div className="mx-auto -mt-24 mb-5 h-28 w-28 overflow-hidden rounded-full bg-white shadow-[0_10px_30px_-10px_rgba(219,112,147,0.5)] ring-4 ring-pink-100">
+          <Image
+            src="/logo.png"
+            alt="Our little one"
+            width={112}
+            height={112}
+            priority
+            className="h-full w-full scale-125 object-cover"
+          />
+        </div>
+
+        <p className="text-sm font-semibold tracking-wide text-pink-400">Our little one is</p>
 
         <p className={`${serif.className} mt-2 text-5xl font-semibold`}>
           {weeks}
