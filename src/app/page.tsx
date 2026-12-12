@@ -1,82 +1,20 @@
 "use client";
 
-import {
-  addDays,
-  differenceInCalendarDays,
-  differenceInWeeks,
-  format,
-} from "date-fns";
-import { Fraunces } from "next/font/google";
+import { differenceInCalendarDays, differenceInWeeks, format } from "date-fns";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
-
-const serif = Fraunces({ subsets: ["latin"], style: ["normal", "italic"] });
-
-const dates = {
-  start: "2026-07-01T00:00:00",
-};
-
-// Ultrasound reading: 16w 1d on 31 Oct 2026
-const usg = {
-  date: "2026-10-31T00:00:00",
-  weeks: 16,
-  days: 1,
-};
-
-const TOTAL_WEEKS = 40;
-const TOTAL_DAYS = TOTAL_WEEKS * 7;
-
-const usgStart = addDays(new Date(usg.date), -(usg.weeks * 7 + usg.days));
-const usgDueDate = addDays(usgStart, TOTAL_DAYS);
-
-const sizes: Record<number, [string, string]> = {
-  4: ["a poppy seed", "🌱"],
-  5: ["a sesame seed", "🌱"],
-  6: ["a lentil", "🌱"],
-  7: ["a blueberry", "🫐"],
-  8: ["a raspberry", "🍓"],
-  9: ["a cherry", "🍒"],
-  10: ["a strawberry", "🍓"],
-  11: ["a lime", "🍋"],
-  12: ["a plum", "🍑"],
-  13: ["a peach", "🍑"],
-  14: ["a lemon", "🍋"],
-  15: ["an apple", "🍎"],
-  16: ["an avocado", "🥑"],
-  17: ["a pomegranate", "🍎"],
-  18: ["a bell pepper", "🫑"],
-  19: ["a mango", "🥭"],
-  20: ["a banana", "🍌"],
-  21: ["a carrot", "🥕"],
-  22: ["a papaya", "🥭"],
-  23: ["a grapefruit", "🍊"],
-  24: ["a cantaloupe", "🍈"],
-  25: ["a cauliflower", "🥦"],
-  26: ["a lettuce", "🥬"],
-  27: ["a cabbage", "🥬"],
-  28: ["an eggplant", "🍆"],
-  29: ["a butternut squash", "🎃"],
-  30: ["a cucumber", "🥒"],
-  31: ["a coconut", "🥥"],
-  32: ["a sweet potato", "🍠"],
-  33: ["a pineapple", "🍍"],
-  34: ["a melon", "🍈"],
-  35: ["a honeydew", "🍈"],
-  36: ["a papaya", "🥭"],
-  37: ["a bunch of chard", "🥬"],
-  38: ["a leek", "🥬"],
-  39: ["a watermelon", "🍉"],
-  40: ["a pumpkin", "🎃"],
-};
-
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-
-const trimester = (weeks: number) =>
-  weeks < 13
-    ? "First trimester"
-    : weeks < 27
-      ? "Second trimester"
-      : "Third trimester";
+import {
+  dates,
+  plural,
+  serif,
+  sizes,
+  TOTAL_DAYS,
+  TOTAL_WEEKS,
+  trimester,
+  usgDueDate,
+  usgStart,
+} from "@/lib/pregnancy";
 
 export default function Home() {
   const [ready, setReady] = useState(false);
@@ -108,7 +46,7 @@ export default function Home() {
   const size = sizes[Math.max(4, weeks)];
 
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center gap-14 px-5 py-16">
+    <main className="min-h-screen flex flex-col items-center justify-center gap-14 px-5 pb-28 pt-16">
       <div>
         <h1 className="text-5xl p-6">
           J<span className="opacity-50">yoti</span>
@@ -132,7 +70,9 @@ export default function Home() {
           />
         </div>
 
-        <p className="text-sm font-semibold tracking-wide text-pink-400">Our little one is</p>
+        <p className="text-sm font-semibold tracking-wide text-pink-400">
+          Our little one is
+        </p>
 
         <p className={`${serif.className} mt-2 text-5xl font-semibold`}>
           {weeks}
@@ -195,6 +135,16 @@ export default function Home() {
       >
         {plural(elapsedWeeks, "week")} together · {remainingWeeks} to go
       </p>
+
+      <Link
+        href="/journey"
+        className="fixed bottom-6 right-6 flex items-center gap-2 rounded-full bg-pink-400 py-3.5 pl-4 pr-5 text-sm font-semibold text-white shadow-[0_12px_30px_-8px_rgba(219,112,147,0.7)] transition hover:-translate-y-0.5 hover:bg-pink-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pink-400"
+      >
+        <span aria-hidden className="text-lg leading-none brightness-0 invert">
+          👣
+        </span>
+        Our journey
+      </Link>
     </main>
   );
 }
